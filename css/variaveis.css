@@ -1,0 +1,18 @@
+/* Cores e fontes da marca Luiza Belo. Mude aqui e o site inteiro acompanha. */
+:root{
+  --rosa:#DB1374;
+  --limao:#D3DC64;
+  --claro:#EFF6EC;
+  --marinho:#004767;
+  --fonte:"Josefin Sans","Century Gothic",sans-serif;
+  /* tema padrão (fundo, texto, destaque) */
+  --bg:var(--claro);--t:var(--marinho);--h:var(--rosa);
+  /* forma da etiqueta curva das pastas e abas */
+  --om:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C45 100 38 0 100 0V100Z'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+/* Temas por cor. Contraste: branco sobre rosa; marinho sobre limão e claro; claro sobre marinho. */
+[data-c=rosa]{--bg:var(--rosa);--t:#fff;--h:var(--limao)}
+[data-c=limao]{--bg:var(--limao);--t:var(--marinho);--h:var(--rosa)}
+[data-c=marinho]{--bg:var(--marinho);--t:var(--claro);--h:var(--limao)}
+[data-c=claro]{--bg:var(--claro);--t:var(--marinho);--h:var(--rosa)}

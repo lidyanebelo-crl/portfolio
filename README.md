@@ -32,3 +32,10 @@ Abrir o `index.html` com dois cliques também funciona, mas alguns navegadores n
 ## Depois de cada atualização
 
 No `index.html`, troque o número `?v=...` dos arquivos de CSS e JS (por exemplo, pela data do dia). Assim o navegador de quem visita busca a versão nova em vez de usar uma cópia guardada.
+
+## Buscadores (SEO)
+
+- `index.html`: título, descrição, endereço canônico, prévia de compartilhamento (`img/og.jpg`, 1200×630) e dados estruturados da Luiza (`application/ld+json`). Se mudar e-mail, redes ou descrição, atualize ali também.
+- `sitemap.xml`: lista de páginas. Atualize a data em `<lastmod>` quando publicar mudanças grandes.
+- `robots.txt`: libera todos os buscadores. Só vale na raiz de um domínio, então no endereço `.../portfolio/` ele ainda não é lido.
+- Lançamento: apague a linha `<meta name="robots" content="noindex">` do `index.html` e cadastre o site no Google Search Console, enviando o `sitemap.xml`.

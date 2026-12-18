@@ -37,7 +37,7 @@ header nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;a
 .cta a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--marinho)}
 .cola{position:relative;width:min(100%,540px);aspect-ratio:5/4;justify-self:end}
 .cola>*{position:absolute}
-.st{border:clamp(4px,.55vw,8px) solid #fff;border-radius:6px;aspect-ratio:1;object-fit:cover;background:var(--claro);box-shadow:0 6px 14px #00263a4d;transform:rotate(var(--r));animation:cai .6s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.st{height:auto;border:clamp(4px,.55vw,8px) solid #fff;border-radius:6px;aspect-ratio:1;object-fit:cover;background:var(--claro);box-shadow:0 6px 14px #00263a4d;transform:rotate(var(--r));animation:cai .6s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
 .st:hover{transform:rotate(0) scale(1.03);z-index:3}
 .s1{left:2%;top:8%;width:44%;--r:-7deg}.s2{left:50%;top:0;width:35%;--r:6deg;animation-delay:.08s}.s3{left:28%;top:50%;width:30%;--r:4deg;animation-delay:.16s}.s4{left:65%;top:45%;width:30%;--r:-8deg;animation-delay:.24s}
 .c-ast{left:83%;top:-5%;width:17%;color:var(--marinho);transform:rotate(12deg)}

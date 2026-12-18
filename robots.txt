@@ -1,0 +1,9 @@
+# robots.txt do portfólio Luiza Belo
+# Atenção: os buscadores só leem o robots.txt na raiz do domínio.
+# No endereço lidyanebelo-crl.github.io/portfolio/ este arquivo NÃO é lido;
+# ele passa a valer quando o site tiver domínio próprio (ou for o site
+# principal lidyanebelo-crl.github.io).
+User-agent: *
+Allow: /
+
+Sitemap: https://lidyanebelo-crl.github.io/portfolio/sitemap.xml

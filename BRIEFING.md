@@ -37,6 +37,8 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - [x] Autorização: trabalhos da empresa onde trabalhou e da empresa júnior podem ir para o portfólio
 - [x] Endereço: GitHub Pages (domínio próprio pode vir depois)
 - [ ] No lançamento: apagar a linha `noindex` do `index.html`
+- [ ] No lançamento: cadastrar no Google Search Console e enviar o `sitemap.xml`
+- [ ] Domínio próprio, para o `robots.txt` passar a valer (no GitHub Pages em `/portfolio/` ele não é lido)
 
 ## Regras para o código
 

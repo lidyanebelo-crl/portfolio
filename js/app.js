@@ -27,25 +27,27 @@ const pastas=()=>`<div class="pilha" id="pastas">${visiveis().map((c,i)=>`<a cla
 const etiqueta=()=>{const p=PROJS.find(p=>p.id==COLAGEM.projeto);return p?`<a class="tag" href="#projeto-${p.id}">${p.nome} · ${/^projeto autoral/i.test(p.texto)?'projeto autoral':'ver projeto'}${seta}</a>`:''};
 const inicio=()=>`<section class="abre w" id="inicio"><div class="abre-txt"><h1>Marcas, estampas e imagens <span class="dest">com afeto</span></h1>
 <div class="cta"><a class="c1" href="#trabalhos">Ver trabalhos</a><a class="c2" href="#contato">Falar comigo</a></div></div>
-<div class="cola">${u('asterisco','class="c-ast"')}${COLAGEM.pecas.slice(0,4).map((x,i)=>`<img class="st s${i+1}" src="img/${x[0]}.webp" alt="${x[1]}">`).join('')}<svg class="c-clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="c-flor"')}${etiqueta()}</div></section>
+<div class="cola">${u('asterisco','class="c-ast"')}${COLAGEM.pecas.slice(0,4).map((x,i)=>`<img class="st s${i+1}" src="img/${x[0]}.webp" alt="${x[1]}" width="400" height="400">`).join('')}<svg class="c-clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="c-flor"')}${etiqueta()}</div></section>
 <div class="faixa-w" aria-hidden="true"><div class="faixa"><div class="trilho">${[0,1].map(()=>`<span>${FACO.map(x=>`${x}${u('asterisco')}`).join('')}</span>`).join('')}</div></div></div>
 ${pastas()}
 <section class="sob w" id="sobre"><div class="ft"><div class="moldura"><img class="foto" src="img/luiza.webp" alt="Foto de Luiza Belo" width="800" height="1000" loading="lazy"></div><svg class="clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="selo"')}</div><div><h2 class="big ola">Oi, eu sou a Luiza</h2>
 <p>Sou designer gráfica de Fortaleza e estudo Design na Universidade Federal do Ceará. Trabalho com branding, estamparia e peças digitais.</p>
 <div class="hab">${u('asterisco')}<h3>O que eu faço</h3><div class="pil">${FACO.map(x=>`<span>${x}</span>`).join('')}</div>${u('asterisco')}<h3>Habilidades técnicas</h3><div class="ico">${FERR.map(f=>`<i class="${f[0]}" role="img" aria-label="${f[1]}" title="${f[1]}"></i>`).join('')}</div></div><div id="cv"></div></div></section>`;
 
-const categoria=c=>`<section class="cab w"><h1 class="big" style="font-size:clamp(42px,7vw,104px)">${c.nome}</h1></section><section class="grade w">${lista(c).map(p=>p?`<a href="#projeto-${p.id}"><div class="m"><img src="img/${p.capa}.webp" alt=""></div><h3>${p.nome}</h3></a>`:`<div><div class="m">${arte(c.cor,'Espaço para a capa')}</div><h3>Nome do projeto</h3></div>`).join('')}</section>`;
+const categoria=c=>`<section class="cab w"><h1 class="big" style="font-size:clamp(42px,7vw,104px)">${c.nome}</h1></section><section class="grade w">${lista(c).map(p=>p?`<a href="#projeto-${p.id}"><div class="m"><img src="img/${p.capa}.webp" alt="" width="1213" height="910" loading="lazy" decoding="async"></div><h3>${p.nome}</h3></a>`:`<div><div class="m">${arte(c.cor,'Espaço para a capa')}</div><h3>Nome do projeto</h3></div>`).join('')}</section>`;
 
 const projeto=p=>{const c=cat(p.cats[0]);return`<section class="topo w"><a class="volta" href="#${c.id}" aria-label="Voltar para ${c.nome}">${seta}</a><h1>${p.nome}</h1><p>${p.texto}</p></section>
 <section class="apl w">${p.imgs.map((x,i)=>`<img class="${x[2]||''}" src="img/${x[0]}.webp" alt="${x[1]}"${i>1?' loading="lazy"':''}>`).join('')}</section>`};
 
 // seções da página inicial: o logo leva ao topo; os links do menu rolam até a seção
+const BASE=document.title; // título da página inicial (vem do index.html)
 const SEC={inicio:0,trabalhos:'#pastas',sobre:'#sobre',contato:'#contato'};
 const vai=(h,suave)=>{const y=h=='inicio'?0:h=='trabalhos'?$('#pastas').getBoundingClientRect().top+scrollY+60:$(SEC[h]).getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
 const desenha=()=>{let h=decodeURIComponent(location.hash.slice(1)),c=cat(h),p=h.startsWith('projeto-')&&PROJS.find(p=>'projeto-'+p.id==h);
  const ativa=c||(p&&cat(p.cats[0]));
  document.body.dataset.p=ativa?'trabalho':'home';document.body.dataset.c=ativa?ativa.cor:'limao';
  m.innerHTML=c?categoria(c):p?projeto(p):inicio();
+ document.title=c?`${c.nome} · Luiza Belo`:p?`${p.nome} · Luiza Belo`:BASE;
  const ab=$('#abas');ab.hidden=!ativa;ab.innerHTML=visiveis().map(x=>`<a href="#${x.id}" data-c="${x.cor}" ${x==ativa?'aria-current="page"':''}>${x.nome}</a>`).join('');
  const at=ab.querySelector('[aria-current]');if(at)ab.scrollLeft=at.offsetLeft-20;
  if(!ativa)botaoCV();

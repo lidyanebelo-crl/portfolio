@@ -7,9 +7,9 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - Públicos: recrutadores e clientes freela, com o mesmo peso.
 - Conceito de fichário: pastas coloridas com etiqueta curva e objetos saindo de dentro.
 - Página inicial única, nesta ordem: abertura, pastas de trabalhos, sobre, contato. Os trabalhos vêm antes da apresentação pessoal.
-- Abertura curta em limão: linha "Luiza Belo, designer gráfica em Fortaleza" e o h1 "Identidade visual, estamparia e direção de arte." (até uns 15 caracteres por linha). As pastas começam na primeira tela, inclusive no celular.
+- Abertura curta em limão: linha "Luiza Belo, designer gráfica em Fortaleza" e o h1 "Soluções visuais com personalidade." (2 linhas no computador, 3 no celular). O título não repete os nomes das pastas. As pastas começam na primeira tela, inclusive no celular.
 - Menu: Trabalhos, Sobre, Contato. O logo leva ao topo.
-- Sobre: sem foto pessoal. A moldura com clipe mostra as embalagens da Enraíza. Título "Oi, eu sou a Luiza" em uma linha, depois "O que eu faço" (no lugar de interesses) e "Habilidades técnicas".
+- Sobre: foto da Luiza na moldura com clipe (`img/luiza.webp`), já que o sobre fica embaixo, perto do contato. Título "Oi, eu sou a Luiza" em uma linha, depois "O que eu faço" (no lugar de interesses) e "Habilidades técnicas".
 - Botão "Baixar currículo" aparece só se existir `curriculo.pdf` na raiz do site.
 - Pastas sem capas de projetos.
 - Categorias com grade regular, capas do mesmo tamanho.

@@ -5,10 +5,10 @@
 const CATS=[
  {id:'identidade-visual',nome:'Identidade visual',cor:'rosa'},
  {id:'estamparia',nome:'Estamparia',cor:'limao'},
- {id:'direcao-de-arte',nome:'Direção de arte',cor:'marinho'},
+ {id:'banners-digitais',nome:'Banners digitais',cor:'marinho'},
  {id:'social-media',nome:'Social media',cor:'claro'}];
 const FERR=[['ai','Adobe Illustrator'],['ps','Adobe Photoshop'],['cv','Canva'],['cc','CapCut']];
-const FACO=['Identidade visual','Estamparia','Direção de arte','Social media']; // cápsulas do bloco "O que eu faço"
+const FACO=['Identidade visual','Estamparia','Banners digitais','Social media']; // cápsulas do bloco "O que eu faço"
 // texto: no máximo 2 linhas. capa: 4:3. imgs: [arquivo, descrição, 'g' = largura total]
 const PROJS=[
  {id:'enraiza',nome:'Enraíza',cats:['identidade-visual'],texto:'Projeto autoral. Cafeteria pensada como espaço afetivo, com um símbolo de duas mãos cuidando de um grão.',capa:'enraiza-capa',imgs:[
@@ -23,5 +23,13 @@ const PROJS=[
   ['enraiza-sacola','Arte da sacola com a frase pra levar e ilustração de café'],
   ['enraiza-fachada','Fachada da cafeteria com a marca aplicada nas vitrines','g']]}];
 const VAGAS=4; // blocos por categoria até entrarem os projetos reais
+// Colagem da abertura: 4 recortes (imagens quadradas ficam melhores), na ordem:
+// 1 grande à esquerda, 2 em cima à direita, 3 embaixo no meio, 4 embaixo à direita.
+// [arquivo em img/ sem .webp, descrição]. A etiqueta leva ao projeto indicado em "projeto".
+const COLAGEM={projeto:'enraiza',pecas:[
+ ['enraiza-sacola','Arte da sacola Pra levar, da Enraíza'],
+ ['enraiza-copo','Copo de café da Enraíza'],
+ ['enraiza-simbolo','Símbolo da Enraíza: duas mãos segurando um grão'],
+ ['enraiza-farda','Camisetas da equipe da Enraíza']]};
 // true: mostra todas as pastas. false: pastas sem nenhum projeto somem da página inicial e das abas.
 const mostrarPastasVazias=true;

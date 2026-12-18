@@ -5,10 +5,6 @@ const PAR={rosa:['claro','rosa'],limao:['claro','rosa'],marinho:['claro','marinh
 const arte=(cor,rot,nome)=>{const[a,b]=PAR[cor];return`<div class="art" role="img" aria-label="${rot}" style="--a:var(--${a});--b:var(--${b})">${nome?`<strong>${nome}</strong>`:u('asterisco')}</div>`};
 const lista=c=>{const ps=PROJS.filter(p=>p.cats.includes(c.id));return Array.from({length:Math.max(VAGAS,ps.length)},(_,i)=>ps[i])};
 const cat=id=>CATS.find(c=>c.id==id);
-const ESTAMPA=(()=>{const g=(id,x,y,s,c)=>{const e=$('#'+id),v=e.getAttribute('viewBox').split(' ').map(Number),k=s/v[2];
-  return`<g fill="${c}" transform="translate(${x-s/2} ${y-s/2}) scale(${k}) translate(${-v[0]} ${-v[1]})">${id=='flor'?[0,45,90,135].map(r=>`<g transform="rotate(${r})"><ellipse cy="-28" rx="8" ry="22"/><ellipse cy="28" rx="8" ry="22"/></g>`).join(''):e.innerHTML}</g>`};
-  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${g('flor',50,50,84,'#DB1374')}${g('flor',150,150,84,'#004767')}${g('asterisco',150,50,58,'#D3DC64')}${g('asterisco',50,150,58,'#DB1374')}${[[100,100],[0,0],[200,0],[0,200],[200,200]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#004767"/>`).join('')}${[[100,0],[100,200],[0,100],[200,100]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#D3DC64"/>`).join('')}</svg>`;
-  return`url("data:image/svg+xml,${encodeURIComponent(s)}")`})();
 
 const seta='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>';
 const O=(w,h,hh,g,x)=>`<svg viewBox="0 0 ${w} ${h}" style="--hh:${hh}%;--g:${g}deg">${x}</svg>`,R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--${f})"/>`,U=(id,x,y,w,h,c)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--${c})"/>`;
@@ -27,13 +23,18 @@ const CV='curriculo.pdf';
 const temCV=location.protocol.startsWith('http')?fetch(CV,{method:'HEAD',cache:'no-store'}).then(r=>r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')).catch(()=>false):Promise.resolve(false);
 const botaoCV=()=>temCV.then(ok=>{const b=$('#cv');if(ok&&b)b.innerHTML=`<a class="botao" href="${CV}" download>Baixar currículo</a>`});
 const pastas=()=>`<div class="pilha" id="pastas">${visiveis().map((c,i)=>`<a class="pasta" data-c="${c.cor}" href="#${c.id}"><span class="verso"></span><span class="folha"></span><span class="obj ${i<2?'d':'e'}" aria-hidden="true">${OBJ[CATS.indexOf(c)]}</span><span class="frente"><h2 style="--l:${['4vw','20vw','44vw','62vw'][i]};--lm:${['2vw','9vw','calc(94vw - 226px)','calc(98vw - 236px)'][i]}">${c.nome}${seta}</h2></span></a>`).join('')}</div>`;
-const inicio=()=>`<section class="abre w" id="inicio"><p>Luiza Belo, designer gráfica em Fortaleza</p><h1>Soluções visuais com personalidade.</h1></section>
+// etiqueta da colagem: nome do projeto; projetos fictícios aparecem como "projeto autoral"
+const etiqueta=()=>{const p=PROJS.find(p=>p.id==COLAGEM.projeto);return p?`<a class="tag" href="#projeto-${p.id}">${p.nome} · ${/^projeto autoral/i.test(p.texto)?'projeto autoral':'ver projeto'}${seta}</a>`:''};
+const inicio=()=>`<section class="abre w" id="inicio"><div class="abre-txt"><p class="quem">Luiza Belo, designer gráfica em Fortaleza</p><h1>Marcas, estampas e imagens <span class="dest">com afeto</span></h1>
+<div class="cta"><a class="c1" href="#trabalhos">Ver trabalhos</a><a class="c2" href="#contato">Falar comigo</a></div></div>
+<div class="cola">${u('asterisco','class="c-ast"')}${COLAGEM.pecas.slice(0,4).map((x,i)=>`<img class="st s${i+1}" src="img/${x[0]}.webp" alt="${x[1]}">`).join('')}<svg class="c-clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="c-flor"')}${etiqueta()}</div></section>
+<div class="faixa-w" aria-hidden="true"><div class="faixa"><div class="trilho">${[0,1].map(()=>`<span>${FACO.map(x=>`${x}${u('asterisco')}`).join('')}</span>`).join('')}</div></div></div>
 ${pastas()}
 <section class="sob w" id="sobre"><div class="ft"><div class="moldura"><img class="foto" src="img/luiza.webp" alt="Foto de Luiza Belo" width="800" height="1000" loading="lazy"></div><svg class="clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="selo"')}</div><div><h2 class="big ola">Oi, eu sou a Luiza</h2>
-<p>Sou designer gráfica de Fortaleza e estudo Design na Universidade Federal do Ceará. Trabalho com branding, direção de arte e comunicação.</p>
+<p>Sou designer gráfica de Fortaleza e estudo Design na Universidade Federal do Ceará. Trabalho com branding, estamparia e peças digitais.</p>
 <div class="hab">${u('asterisco')}<h3>O que eu faço</h3><div class="pil">${FACO.map(x=>`<span>${x}</span>`).join('')}</div>${u('asterisco')}<h3>Habilidades técnicas</h3><div class="ico">${FERR.map(f=>`<i class="${f[0]}" role="img" aria-label="${f[1]}" title="${f[1]}"></i>`).join('')}</div></div><div id="cv"></div></div></section>`;
 
-const categoria=c=>`<section class="cab w"><h1 class="big" style="font-size:clamp(42px,7vw,104px)">${c.nome}</h1></section>${c.id=='estamparia'?`<div class="tec" id="tec" role="img" aria-label="Estampa de exemplo com flores e asteriscos"></div><div class="esc w"><label for="escala">Escala</label><input id="escala" type="range" min="60" max="520" value="220"></div>`:''}<section class="grade w">${lista(c).map(p=>p?`<a href="#projeto-${p.id}"><div class="m"><img src="img/${p.capa}.webp" alt=""></div><h3>${p.nome}</h3></a>`:`<div><div class="m">${arte(c.cor,'Espaço para a capa')}</div><h3>Nome do projeto</h3></div>`).join('')}</section>`;
+const categoria=c=>`<section class="cab w"><h1 class="big" style="font-size:clamp(42px,7vw,104px)">${c.nome}</h1></section><section class="grade w">${lista(c).map(p=>p?`<a href="#projeto-${p.id}"><div class="m"><img src="img/${p.capa}.webp" alt=""></div><h3>${p.nome}</h3></a>`:`<div><div class="m">${arte(c.cor,'Espaço para a capa')}</div><h3>Nome do projeto</h3></div>`).join('')}</section>`;
 
 const projeto=p=>{const c=cat(p.cats[0]);return`<section class="topo w"><a class="volta" href="#${c.id}" aria-label="Voltar para ${c.nome}">${seta}</a><h1>${p.nome}</h1><p>${p.texto}</p></section>
 <section class="apl w">${p.imgs.map((x,i)=>`<img class="${x[2]||''}" src="img/${x[0]}.webp" alt="${x[1]}"${i>1?' loading="lazy"':''}>`).join('')}</section>`};
@@ -47,7 +48,6 @@ const desenha=()=>{let h=decodeURIComponent(location.hash.slice(1)),c=cat(h),p=h
  m.innerHTML=c?categoria(c):p?projeto(p):inicio();
  const ab=$('#abas');ab.hidden=!ativa;ab.innerHTML=visiveis().map(x=>`<a href="#${x.id}" data-c="${x.cor}" ${x==ativa?'aria-current="page"':''}>${x.nome}</a>`).join('');
  const at=ab.querySelector('[aria-current]');if(at)ab.scrollLeft=at.offsetLeft-20;
- const t=$('#tec');if(t){t.style.backgroundImage=ESTAMPA;const e=$('#escala'),f=()=>t.style.backgroundSize=e.value+'px';e.oninput=f;f()}
  if(!ativa)botaoCV();
  scrollTo(0,0);if(!ativa&&h in SEC)vai(h)};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;

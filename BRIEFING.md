@@ -7,10 +7,13 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - Públicos: recrutadores e clientes freela, com o mesmo peso.
 - Conceito de fichário: pastas coloridas com etiqueta curva e objetos saindo de dentro.
 - Página inicial única, nesta ordem: abertura, pastas de trabalhos, sobre, contato. Os trabalhos vêm antes da apresentação pessoal.
-- Abertura curta em limão: linha "Luiza Belo, designer gráfica em Fortaleza" e o h1 "Soluções visuais com personalidade." (2 linhas no computador, 3 no celular). O título não repete os nomes das pastas. As pastas começam na primeira tela, inclusive no celular.
+- Abertura em colagem, sem ser uma apresentação pessoal: à esquerda a linha "Luiza Belo, designer gráfica em Fortaleza", o h1 "Marcas, estampas e imagens com afeto" (provisório, "com afeto" num bloco marinho) e os botões "Ver trabalhos" e "Falar comigo"; à direita, 4 recortes de projetos como adesivos, definidos em `COLAGEM` no `js/dados.js` (por enquanto sacola, copo, símbolo e camisetas da Enraíza), com etiqueta que leva ao projeto ("Enraíza · projeto autoral"). Abaixo, faixa rosa correndo com as áreas separadas pelo asterisco (parada com animações reduzidas). As pastas continuam na primeira tela.
+- O significado do asterisco não é explicado no site; fica para o Instagram. As pastas começam na primeira tela, inclusive no celular.
 - Menu: Trabalhos, Sobre, Contato. O logo leva ao topo.
 - Sobre: foto da Luiza na moldura com clipe (`img/luiza.webp`), já que o sobre fica embaixo, perto do contato. Título "Oi, eu sou a Luiza" em uma linha, depois "O que eu faço" (no lugar de interesses) e "Habilidades técnicas".
 - Botão "Baixar currículo" aparece só se existir `curriculo.pdf` na raiz do site.
+- Banners digitais (antes "Direção de arte"): banners para sites de empresas. Não chamar de landing page nem web design, porque o site não foi criado pela Luiza.
+- Estamparia é estampa de camisa: a página da pasta é uma grade de projetos comum, sem a estampa de exemplo com controle de escala.
 - Pastas sem capas de projetos.
 - Categorias com grade regular, capas do mesmo tamanho.
 - Página de projeto: nome, texto de até 2 linhas e muito espaço para aplicações. Voltar só com seta.
@@ -28,7 +31,6 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - [x] Enraíza: capa e 10 aplicações na pasta `img` (símbolo e copo estão em baixa resolução)
 - [ ] Outros projetos de cada pasta
 - [ ] Ícones das ferramentas em vetor (os atuais são recortes provisórios)
-- [ ] Estampa real no lugar da estampa de exemplo
 - [ ] Currículo em PDF (`curriculo.pdf` na raiz)
 - [x] E-mail (lidyane.belo@gmail.com) e LinkedIn
 - [x] Autorização: trabalhos da empresa onde trabalhou e da empresa júnior podem ir para o portfólio

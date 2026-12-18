@@ -7,6 +7,7 @@ Site estático: não precisa de instalação nem de build. Funciona em qualquer 
 | Quero mudar... | Arquivo |
 |---|---|
 | Projetos, categorias (pastas), ferramentas, "O que eu faço" | `js/dados.js` |
+| Recortes da colagem da abertura e projeto da etiqueta | `js/dados.js` (`COLAGEM`) |
 | Mostrar ou esconder pastas sem projeto | `js/dados.js` (`mostrarPastasVazias`) |
 | Currículo | coloque `curriculo.pdf` na raiz; o botão aparece sozinho |
 | Cores e fonte | `css/variaveis.css` |

@@ -31,5 +31,16 @@ const COLAGEM={projeto:'enraiza',pecas:[
  ['enraiza-copo','Copo de café da Enraíza'],
  ['enraiza-simbolo','Símbolo da Enraíza: duas mãos segurando um grão'],
  ['enraiza-farda','Camisetas da equipe da Enraíza']]};
+// Contato (rodapé). Rede sem link fica escondida até o link ser preenchido.
+const CONTATO={
+ frase:'Disponível para freelas e vagas.',
+ whatsapp:'(85) 98413-6943',
+ horario:'Segunda a sexta, até 19h',
+ email:'lidyane.belo@gmail.com',
+ redes:[
+  ['instagram','Instagram','@luizabelodesign','https://www.instagram.com/luizabelodesign/'],
+  ['linkedin','LinkedIn','luizabeloo','https://www.linkedin.com/in/luizabeloo/'],
+  ['behance','Behance','',''] // link a preencher
+ ]};
 // true: mostra todas as pastas. false: pastas sem nenhum projeto somem da página inicial e das abas.
 const mostrarPastasVazias=true;

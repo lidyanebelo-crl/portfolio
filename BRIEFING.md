@@ -7,7 +7,7 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - Públicos: recrutadores e clientes freela, com o mesmo peso.
 - Conceito de fichário: pastas coloridas com etiqueta curva e objetos saindo de dentro.
 - Página inicial única, nesta ordem: abertura, pastas de trabalhos, sobre, contato. Os trabalhos vêm antes da apresentação pessoal.
-- Abertura em colagem, sem ser uma apresentação pessoal: à esquerda a linha "Luiza Belo, designer gráfica em Fortaleza", o h1 "Marcas, estampas e imagens com afeto" (provisório, "com afeto" num bloco marinho) e os botões "Ver trabalhos" e "Falar comigo"; à direita, 4 recortes de projetos como adesivos, definidos em `COLAGEM` no `js/dados.js` (por enquanto sacola, copo, símbolo e camisetas da Enraíza), com etiqueta que leva ao projeto ("Enraíza · projeto autoral"). Abaixo, faixa rosa correndo com as áreas separadas pelo asterisco (parada com animações reduzidas). As pastas continuam na primeira tela.
+- Abertura em colagem, sem ser uma apresentação pessoal: à esquerda o h1 "Marcas, estampas e imagens com afeto" (provisório, "com afeto" num bloco marinho) e os botões "Ver trabalhos" e "Falar comigo"; à direita, 4 recortes de projetos como adesivos, definidos em `COLAGEM` no `js/dados.js` (por enquanto sacola, copo, símbolo e camisetas da Enraíza), com etiqueta que leva ao projeto ("Enraíza · projeto autoral"). Abaixo, faixa rosa correndo com as áreas separadas pelo asterisco (parada com animações reduzidas). As pastas continuam na primeira tela.
 - O significado do asterisco não é explicado no site; fica para o Instagram. As pastas começam na primeira tela, inclusive no celular.
 - Menu: Trabalhos, Sobre, Contato. O logo leva ao topo.
 - Sobre: foto da Luiza na moldura com clipe (`img/luiza.webp`), já que o sobre fica embaixo, perto do contato. Título "Oi, eu sou a Luiza" em uma linha, depois "O que eu faço" (no lugar de interesses) e "Habilidades técnicas".
@@ -17,7 +17,7 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - Pastas sem capas de projetos.
 - Categorias com grade regular, capas do mesmo tamanho.
 - Página de projeto: nome, texto de até 2 linhas e muito espaço para aplicações. Voltar só com seta.
-- Contato com a linha "Disponível para freelas e vagas.", e-mail e LinkedIn. Sem Instagram e sem Behance (o site substitui o Behance).
+- Contato no estilo da referência: título "Fale comigo", a linha "Disponível para freelas e vagas.", botões WhatsApp e E-mail; listas "Contato" (WhatsApp (85) 98413-6943, e-mail, segunda a sexta até 19h) e "Redes sociais" (Instagram @luizabelodesign, LinkedIn, Behance); logo grande no fim. Dados em `CONTATO` no `js/dados.js`.
 - `mostrarPastasVazias` em `js/dados.js`: true mostra todas as pastas; false esconde as que não têm projeto.
 - Marca (extraída do arquivo "marca pessoal.ai"):
   - Cores: rosa #DB1374, limão #D3DC64, claro #EFF6EC, marinho #004767.
@@ -32,7 +32,8 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - [ ] Outros projetos de cada pasta
 - [ ] Ícones das ferramentas em vetor (os atuais são recortes provisórios)
 - [ ] Currículo em PDF (`curriculo.pdf` na raiz)
-- [x] E-mail (lidyane.belo@gmail.com) e LinkedIn
+- [x] E-mail (lidyane.belo@gmail.com), LinkedIn, WhatsApp e Instagram
+- [ ] Link do Behance (a entrada fica escondida até o link ser preenchido)
 - [x] Autorização: trabalhos da empresa onde trabalhou e da empresa júnior podem ir para o portfólio
 - [x] Endereço: GitHub Pages (domínio próprio pode vir depois)
 - [ ] No lançamento: apagar a linha `noindex` do `index.html`

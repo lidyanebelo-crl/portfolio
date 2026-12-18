@@ -13,7 +13,7 @@ Site estático: não precisa de instalação nem de build. Funciona em qualquer 
 | Cores e fonte | `css/variaveis.css` |
 | Abertura e texto do Sobre | `js/app.js` (função `inicio`) |
 | Foto | `img/luiza.webp` (vertical, 4:5) |
-| Contato (e-mail, LinkedIn, frase) | `index.html` (rodapé `<footer>`) |
+| Contato (WhatsApp, horário, e-mail, redes, frase) | `js/dados.js` (`CONTATO`) |
 | Imagens dos projetos | pasta `img/` (formato .webp) |
 | Ícones das ferramentas | pasta `img/ferramentas/` |
 

@@ -25,7 +25,7 @@ const botaoCV=()=>temCV.then(ok=>{const b=$('#cv');if(ok&&b)b.innerHTML=`<a clas
 const pastas=()=>`<div class="pilha" id="pastas">${visiveis().map((c,i)=>`<a class="pasta" data-c="${c.cor}" href="#${c.id}"><span class="verso"></span><span class="folha"></span><span class="obj ${i<2?'d':'e'}" aria-hidden="true">${OBJ[CATS.indexOf(c)]}</span><span class="frente"><h2 style="--l:${['4vw','20vw','44vw','62vw'][i]};--lm:${['2vw','9vw','calc(94vw - 226px)','calc(98vw - 236px)'][i]}">${c.nome}${seta}</h2></span></a>`).join('')}</div>`;
 // etiqueta da colagem: nome do projeto; projetos fictícios aparecem como "projeto autoral"
 const etiqueta=()=>{const p=PROJS.find(p=>p.id==COLAGEM.projeto);return p?`<a class="tag" href="#projeto-${p.id}">${p.nome} · ${/^projeto autoral/i.test(p.texto)?'projeto autoral':'ver projeto'}${seta}</a>`:''};
-const inicio=()=>`<section class="abre w" id="inicio"><div class="abre-txt"><p class="quem">Luiza Belo, designer gráfica em Fortaleza</p><h1>Marcas, estampas e imagens <span class="dest">com afeto</span></h1>
+const inicio=()=>`<section class="abre w" id="inicio"><div class="abre-txt"><h1>Marcas, estampas e imagens <span class="dest">com afeto</span></h1>
 <div class="cta"><a class="c1" href="#trabalhos">Ver trabalhos</a><a class="c2" href="#contato">Falar comigo</a></div></div>
 <div class="cola">${u('asterisco','class="c-ast"')}${COLAGEM.pecas.slice(0,4).map((x,i)=>`<img class="st s${i+1}" src="img/${x[0]}.webp" alt="${x[1]}">`).join('')}<svg class="c-clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="c-flor"')}${etiqueta()}</div></section>
 <div class="faixa-w" aria-hidden="true"><div class="faixa"><div class="trilho">${[0,1].map(()=>`<span>${FACO.map(x=>`${x}${u('asterisco')}`).join('')}</span>`).join('')}</div></div></div>
@@ -56,5 +56,20 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)retu
  const h=a.hash.slice(1);if(h in SEC&&(h=='contato'||document.body.dataset.p=='home')){e.preventDefault();vai(h,true)}});
 const troca=()=>{if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return desenha();
  const v=document.startViewTransition(desenha);v.ready.catch(()=>{});v.finished.catch(()=>{})};
+// ícones do contato (traço, herdam a cor do texto)
+const ICO={
+ whatsapp:'<path d="M4.5 19.5l1.2-4A8 8 0 1 1 8.8 18.6z"/><path d="M9 8.6c.2 2.9 2.6 5.3 5.5 5.5l1-1.6-2-.9-.8.8a4 4 0 0 1-2-2l.8-.8-.9-2z" fill="currentColor" stroke="none"/>',
+ email:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
+ horario:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',
+ linkedin:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>',
+ behance:'<path d="M3.5 7h4.2a2.3 2.3 0 0 1 0 4.6H3.5zM3.5 11.6h4.8a2.5 2.5 0 0 1 0 5H3.5zM3.5 7v9.6M14.5 8h5M13.8 13.4h6.4a3.2 3.2 0 1 0-.9 2.3"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+const contato=()=>{const k=CONTATO,wa='https://wa.me/55'+k.whatsapp.replace(/\D/g,''),redes=k.redes.filter(r=>r[3]);
+ return`<div class="w fale"><h2>Fale comigo</h2><p>${k.frase}</p><div class="cta"><a class="c1" href="${wa}" target="_blank" rel="noopener">${ic('whatsapp')}WhatsApp</a><a class="c2" href="mailto:${k.email}">${ic('email')}E-mail</a></div></div>
+<div class="w listas"><div><h3>Contato</h3><ul><li><a href="${wa}" target="_blank" rel="noopener">${ic('whatsapp')}${k.whatsapp}</a></li><li><a href="mailto:${k.email}">${ic('email')}${k.email}</a></li><li>${ic('horario')}${k.horario}</li></ul></div>
+${redes.length?`<div><h3>Redes sociais</h3><ul>${redes.map(r=>`<li><a href="${r[3]}" target="_blank" rel="noopener">${ic(r[0])}${r[1]}${r[2]?` <span>${r[2]}</span>`:''}</a></li>`).join('')}</ul></div>`:''}</div>
+<div class="w assina"><svg viewBox="0 0 218.39 41.88" role="img" aria-label="Luiza Belo"><use href="#horizontal"/></svg></div>`};
+$('#contato').innerHTML=contato();
 addEventListener('hashchange',troca);desenha();
 }

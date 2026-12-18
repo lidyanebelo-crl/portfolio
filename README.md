@@ -28,3 +28,7 @@ Site estático: não precisa de instalação nem de build. Funciona em qualquer 
 
 Abra um terminal nesta pasta e rode `python3 -m http.server`. Depois acesse http://localhost:8000.
 Abrir o `index.html` com dois cliques também funciona, mas alguns navegadores não mostram os ícones das ferramentas nesse modo.
+
+## Depois de cada atualização
+
+No `index.html`, troque o número `?v=...` dos arquivos de CSS e JS (por exemplo, pela data do dia). Assim o navegador de quem visita busca a versão nova em vez de usar uma cópia guardada.

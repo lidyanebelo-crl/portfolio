@@ -20,25 +20,35 @@ const OBJ=[
  O(240,280,82,6,pano('marinho','limao','claro'))+O(240,280,98,-5,pano('claro','rosa','marinho')),
  O(220,260,96,-6,R(0,0,220,260,'claro',4)+R(16,16,188,178,'rosa')+'<circle cx="140" cy="84" r="44" fill="var(--limao)"/><path d="M16 194V150q50-46 96-8t92-16v68Z" fill="var(--marinho)"/>')+O(210,250,86,4,['marinho','rosa','claro'].map((c,i)=>`<g transform="rotate(${-16+i*16} 105 260)">${R(62,0,86,250,'claro',6)+R(62,0,86,96,c,6)}<path d="M74 122h40M74 138h26" stroke="var(--marinho)" stroke-width="5"/>${c=='claro'?'<path d="M62 96h86" stroke="var(--marinho)" stroke-width="2"/>':''}</g>`).join('')),
  O(150,270,98,-5,R(0,0,150,270,'claro',20)+R(9,9,132,252,'limao',13)+'<circle cx="28" cy="31" r="10" fill="var(--rosa)"/><path d="M46 31h52" stroke="var(--marinho)" stroke-width="6" stroke-linecap="round"/>'+R(9,52,132,132,'rosa')+U('flor',26,69,98,98,'claro'))+O(190,150,64,6,'<path d="M22 0H168a22 22 0 0 1 22 22V88a22 22 0 0 1-22 22H76L40 148V110H22A22 22 0 0 1 0 88V22A22 22 0 0 1 22 0Z" fill="var(--rosa)"/><path d="M95 88C40 52 62 20 82 26q10 3 13 13 3-10 13-13c20-6 42 26-13 62Z" fill="var(--claro)"/>')];
-const inicio=()=>`<section class="sob w" id="sobre"><div class="ft"><div class="moldura"><img class="foto" src="img/luiza.webp" alt="Foto de Luiza Belo" width="800" height="1000"></div><svg class="clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="selo"')}</div><div><h1 class="big">Oi, eu sou a Luiza</h1>
+// pastas visíveis: com mostrarPastasVazias=false, somem as que não têm projeto
+const visiveis=()=>CATS.filter(c=>mostrarPastasVazias||PROJS.some(p=>p.cats.includes(c.id)));
+// currículo: o botão só aparece se o arquivo curriculo.pdf existir na raiz do site
+const CV='curriculo.pdf';
+const temCV=location.protocol.startsWith('http')?fetch(CV,{method:'HEAD',cache:'no-store'}).then(r=>r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')).catch(()=>false):Promise.resolve(false);
+const botaoCV=()=>temCV.then(ok=>{const b=$('#cv');if(ok&&b)b.innerHTML=`<a class="botao" href="${CV}" download>Baixar currículo</a>`});
+const pastas=()=>`<div class="pilha" id="pastas">${visiveis().map((c,i)=>`<a class="pasta" data-c="${c.cor}" href="#${c.id}"><span class="verso"></span><span class="folha"></span><span class="obj ${i<2?'d':'e'}" aria-hidden="true">${OBJ[CATS.indexOf(c)]}</span><span class="frente"><h2 style="--l:${['4vw','20vw','44vw','62vw'][i]};--lm:${['2vw','9vw','calc(94vw - 226px)','calc(98vw - 236px)'][i]}">${c.nome}${seta}</h2></span></a>`).join('')}</div>`;
+const inicio=()=>`<section class="abre w" id="inicio"><p>Luiza Belo, designer gráfica em Fortaleza</p><h1>Identidade<br>visual,<br>estamparia e<br>direção de arte.</h1></section>
+${pastas()}
+<section class="sob w" id="sobre"><div class="ft"><div class="moldura"><img class="foto" src="img/enraiza-embalagens.webp" alt="Embalagens da Enraíza, projeto de identidade visual" width="1400" height="910" loading="lazy"></div><svg class="clipe" viewBox="215 -30 44 96" aria-hidden="true"><path d="M232 34V-14a11 11 0 0 1 22 0V44a17 17 0 0 1-34 0V-4"/></svg>${u('flor','class="selo"')}</div><div><h2 class="big ola">Oi, eu sou a Luiza</h2>
 <p>Sou designer gráfica de Fortaleza e estudo Design na Universidade Federal do Ceará. Trabalho com branding, direção de arte e comunicação.</p>
-<div class="hab">${u('asterisco')}<h2>Habilidades técnicas</h2><div class="ico">${FERR.map(f=>`<i class="${f[0]}" role="img" aria-label="${f[1]}" title="${f[1]}"></i>`).join('')}</div>${u('asterisco')}<h2>Interesses</h2><div class="pil">${INTER.map(x=>`<span>${x}</span>`).join('')}</div></div></div></section>
-<div class="pilha" id="pastas">${CATS.map((c,i)=>`<a class="pasta" data-c="${c.cor}" href="#${c.id}"><span class="verso"></span><span class="folha"></span><span class="obj ${i<2?'d':'e'}" aria-hidden="true">${OBJ[i]}</span><span class="frente"><h2 style="--l:${['4vw','20vw','44vw','62vw'][i]};--lm:${['2vw','9vw','calc(94vw - 226px)','calc(98vw - 236px)'][i]}">${c.nome}${seta}</h2></span></a>`).join('')}</div>`;
+<div class="hab">${u('asterisco')}<h3>O que eu faço</h3><div class="pil">${FACO.map(x=>`<span>${x}</span>`).join('')}</div>${u('asterisco')}<h3>Habilidades técnicas</h3><div class="ico">${FERR.map(f=>`<i class="${f[0]}" role="img" aria-label="${f[1]}" title="${f[1]}"></i>`).join('')}</div></div><div id="cv"></div></div></section>`;
 
 const categoria=c=>`<section class="cab w"><h1 class="big" style="font-size:clamp(42px,7vw,104px)">${c.nome}</h1></section>${c.id=='estamparia'?`<div class="tec" id="tec" role="img" aria-label="Estampa de exemplo com flores e asteriscos"></div><div class="esc w"><label for="escala">Escala</label><input id="escala" type="range" min="60" max="520" value="220"></div>`:''}<section class="grade w">${lista(c).map(p=>p?`<a href="#projeto-${p.id}"><div class="m"><img src="img/${p.capa}.webp" alt=""></div><h3>${p.nome}</h3></a>`:`<div><div class="m">${arte(c.cor,'Espaço para a capa')}</div><h3>Nome do projeto</h3></div>`).join('')}</section>`;
 
 const projeto=p=>{const c=cat(p.cats[0]);return`<section class="topo w"><a class="volta" href="#${c.id}" aria-label="Voltar para ${c.nome}">${seta}</a><h1>${p.nome}</h1><p>${p.texto}</p></section>
 <section class="apl w">${p.imgs.map((x,i)=>`<img class="${x[2]||''}" src="img/${x[0]}.webp" alt="${x[1]}"${i>1?' loading="lazy"':''}>`).join('')}</section>`};
 
-const SEC={sobre:0,trabalhos:'#pastas',contato:'#contato'};
-const vai=(h,suave)=>{const y=h=='sobre'?0:h=='trabalhos'?$('#pastas').getBoundingClientRect().top+scrollY+60:$('#contato').getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
+// seções da página inicial: o logo leva ao topo; os links do menu rolam até a seção
+const SEC={inicio:0,trabalhos:'#pastas',sobre:'#sobre',contato:'#contato'};
+const vai=(h,suave)=>{const y=h=='inicio'?0:h=='trabalhos'?$('#pastas').getBoundingClientRect().top+scrollY+60:$(SEC[h]).getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
 const desenha=()=>{let h=decodeURIComponent(location.hash.slice(1)),c=cat(h),p=h.startsWith('projeto-')&&PROJS.find(p=>'projeto-'+p.id==h);
  const ativa=c||(p&&cat(p.cats[0]));
  document.body.dataset.p=ativa?'trabalho':'home';document.body.dataset.c=ativa?ativa.cor:'limao';
  m.innerHTML=c?categoria(c):p?projeto(p):inicio();
- const ab=$('#abas');ab.hidden=!ativa;ab.innerHTML=CATS.map(x=>`<a href="#${x.id}" data-c="${x.cor}" ${x==ativa?'aria-current="page"':''}>${x.nome}</a>`).join('');
+ const ab=$('#abas');ab.hidden=!ativa;ab.innerHTML=visiveis().map(x=>`<a href="#${x.id}" data-c="${x.cor}" ${x==ativa?'aria-current="page"':''}>${x.nome}</a>`).join('');
  const at=ab.querySelector('[aria-current]');if(at)ab.scrollLeft=at.offsetLeft-20;
  const t=$('#tec');if(t){t.style.backgroundImage=ESTAMPA;const e=$('#escala'),f=()=>t.style.backgroundSize=e.value+'px';e.oninput=f;f()}
+ if(!ativa)botaoCV();
  scrollTo(0,0);if(!ativa&&h in SEC)vai(h)};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
  const r=a.getBoundingClientRect(),x=e.clientX||r.x+r.width/2,y=e.clientY||r.y;

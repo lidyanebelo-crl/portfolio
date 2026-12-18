@@ -6,11 +6,12 @@ Site estático: não precisa de instalação nem de build. Funciona em qualquer 
 
 | Quero mudar... | Arquivo |
 |---|---|
-| Projetos, categorias (pastas), ferramentas, interesses | `js/dados.js` |
+| Projetos, categorias (pastas), ferramentas, "O que eu faço" | `js/dados.js` |
+| Mostrar ou esconder pastas sem projeto | `js/dados.js` (`mostrarPastasVazias`) |
+| Currículo | coloque `curriculo.pdf` na raiz; o botão aparece sozinho |
 | Cores e fonte | `css/variaveis.css` |
-| Texto do Sobre | `js/app.js` (função `inicio`) |
-| Foto | `img/luiza.webp` (vertical, 4:5) |
-| E-mail, LinkedIn | `index.html` (rodapé `<footer>`) |
+| Abertura e texto do Sobre | `js/app.js` (função `inicio`) |
+| Contato (e-mail, LinkedIn, frase) | `index.html` (rodapé `<footer>`) |
 | Imagens dos projetos | pasta `img/` (formato .webp) |
 | Ícones das ferramentas | pasta `img/ferramentas/` |
 

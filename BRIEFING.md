@@ -1,0 +1,46 @@
+# Briefing: portfólio Luiza Belo
+
+Site estático neste repositório, publicado pelo GitHub Pages a partir da branch `main`. Conteúdo em `js/dados.js`, cores e fonte em `css/variaveis.css`; o README explica onde editar cada coisa. A prévia original (`portfolio-luiza-belo.html`) foi a referência visual da primeira versão.
+
+## Decisões da Luiza
+
+- Públicos: recrutadores e clientes freela, com o mesmo peso.
+- Conceito de fichário: pastas coloridas com etiqueta curva e objetos saindo de dentro.
+- Página inicial única, nesta ordem: abertura, pastas de trabalhos, sobre, contato. Os trabalhos vêm antes da apresentação pessoal.
+- Abertura curta em limão: linha "Luiza Belo, designer gráfica em Fortaleza" e o h1 "Identidade visual, estamparia e direção de arte." (até uns 15 caracteres por linha). As pastas começam na primeira tela, inclusive no celular.
+- Menu: Trabalhos, Sobre, Contato. O logo leva ao topo.
+- Sobre: sem foto pessoal. A moldura com clipe mostra as embalagens da Enraíza. Título "Oi, eu sou a Luiza" em uma linha, depois "O que eu faço" (no lugar de interesses) e "Habilidades técnicas".
+- Botão "Baixar currículo" aparece só se existir `curriculo.pdf` na raiz do site.
+- Pastas sem capas de projetos.
+- Categorias com grade regular, capas do mesmo tamanho.
+- Página de projeto: nome, texto de até 2 linhas e muito espaço para aplicações. Voltar só com seta.
+- Contato com a linha "Disponível para freelas e vagas.", e-mail e LinkedIn. Sem Instagram e sem Behance (o site substitui o Behance).
+- `mostrarPastasVazias` em `js/dados.js`: true mostra todas as pastas; false esconde as que não têm projeto.
+- Marca (extraída do arquivo "marca pessoal.ai"):
+  - Cores: rosa #DB1374, limão #D3DC64, claro #EFF6EC, marinho #004767.
+  - Fonte: Josefin Sans (Google Fonts).
+  - Atributos: jovial, acessível, divertida, autêntica.
+  - Símbolo: asterisco.
+  - Logos em SVG: empilhado, empilhado sem descritor e horizontal.
+
+## Falta definir
+
+- [x] Enraíza: capa e 10 aplicações na pasta `img` (símbolo e copo estão em baixa resolução)
+- [ ] Outros projetos de cada pasta
+- [ ] Ícones das ferramentas em vetor (os atuais são recortes provisórios)
+- [ ] Estampa real no lugar da estampa de exemplo
+- [ ] Currículo em PDF (`curriculo.pdf` na raiz)
+- [x] E-mail (lidyane.belo@gmail.com) e LinkedIn
+- [x] Autorização: trabalhos da empresa onde trabalhou e da empresa júnior podem ir para o portfólio
+- [x] Endereço: GitHub Pages (domínio próprio pode vir depois)
+- [ ] No lançamento: apagar a linha `noindex` do `index.html`
+
+## Regras para o código
+
+- Contraste: branco sobre rosa; marinho sobre limão e claro; claro ou limão sobre marinho. Nunca texto marinho sobre rosa, nem rosa sobre marinho.
+- Cores e fontes em variáveis globais; projetos e categorias em arquivo de dados.
+- Não inventar clientes, depoimentos, números ou prêmios.
+- Projeto fictício sempre identificado como "Projeto autoral".
+- Em trabalho de equipe, o papel da Luiza aparece com clareza.
+- Manter teclado, contraste, celular e animações reduzidas funcionando.
+- Publicação: GitHub Pages pela branch `main`. Atualizar (git pull) antes de editar.

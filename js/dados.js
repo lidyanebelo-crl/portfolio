@@ -26,7 +26,7 @@ const PROJS=[
   ['ecej-camisa-farol','Mockup de camiseta creme com farol e a frase Acenda o farol repetida','g'],
   ['ecej-bone','Boné bege com o farol bordado em azul e laranja','r'],
   ['ecej-ecobag','Ecobag com farol, barco e as frases Siga a luz, Sinta o brilho, Seja o farol','r']]},
- {id:'enraiza',nome:'Enraíza',cats:['identidade-visual'],texto:'Projeto autoral. Cafeteria pensada como espaço afetivo, com um símbolo de duas mãos cuidando de um grão.',capa:'enraiza-capa',imgs:[
+ {id:'enraiza',nome:'Enraíza Café',cats:['identidade-visual'],texto:'Projeto autoral. Cafeteria pensada como espaço afetivo, com um símbolo de duas mãos cuidando de um grão.',capa:'enraiza-capa',imgs:[
   ['enraiza-logo','Logo da Enraíza, café artesanal e afetivo, sobre espuma de café','g'],
   ['enraiza-simbolo','Símbolo com duas mãos segurando um grão de café'],
   ['enraiza-copo','Copo verde de café latte com a marca Enraíza'],

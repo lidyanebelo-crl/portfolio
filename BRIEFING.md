@@ -19,6 +19,8 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 - Página de projeto: nome, texto de até 2 linhas e muito espaço para aplicações. Voltar só com seta.
 - Contato no estilo da referência: título "Fale comigo", a linha "Disponível para freelas e vagas.", botões WhatsApp e E-mail; listas "Contato" (WhatsApp (85) 98413-6943, e-mail, segunda a sexta até 19h) e "Redes sociais" (Instagram @luizabelodesign, LinkedIn, Behance); logo grande no fim. Dados em `CONTATO` no `js/dados.js`.
 - `mostrarPastasVazias` em `js/dados.js`: true mostra todas as pastas; false esconde as que não têm projeto.
+- Sem blocos vazios "Nome do projeto" (`VAGAS=0`): a grade mostra só projetos reais; pasta vazia mostra "Projetos em breve.".
+- Página de projeto com formatos variados: `'g'` largura inteira, `'m'` metade no computador, `'r'` retrato 4:5. Fotos com destaque, sem mockups de fundo branco.
 - Marca (extraída do arquivo "marca pessoal.ai"):
   - Cores: rosa #DB1374, limão #D3DC64, claro #EFF6EC, marinho #004767.
   - Fonte: Josefin Sans (Google Fonts).
@@ -29,6 +31,7 @@ Site estático neste repositório, publicado pelo GitHub Pages a partir da branc
 ## Falta definir
 
 - [x] Enraíza: capa e 10 aplicações na pasta `img` (símbolo e copo estão em baixa resolução)
+- [x] ECEJ 25: Farol da Mudança (identidade visual real, da FEJECE): manual (peça principal, logo, cores, elementos), evento, camisas, boné e ecobag
 - [ ] Outros projetos de cada pasta
 - [ ] Ícones das ferramentas em vetor (os atuais são recortes provisórios)
 - [ ] Currículo em PDF (`curriculo.pdf` na raiz)

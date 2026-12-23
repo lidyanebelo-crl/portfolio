@@ -20,9 +20,9 @@ Site estático: não precisa de instalação nem de build. Funciona em qualquer 
 ## Adicionar um projeto
 
 1. Coloque as imagens em `img/` (capa em 4:3; as outras em 1:1 ou largura total).
-2. Em `js/dados.js`, copie o bloco do Enraíza dentro de `PROJS` e troque `id`, `nome`, `cats`, `texto`, `capa` e `imgs`.
+2. Em `js/dados.js`, copie o bloco do Enraíza dentro de `PROJS` e troque `id`, `nome`, `cats`, `texto`, `capa` e `imgs`. Em `imgs`, a terceira posição define o formato: `'g'` largura inteira, `'m'` metade no computador (em pares), `'r'` retrato 4:5 (em pares), vazio = quadrado.
 3. Texto de no máximo 2 linhas. Se for fictício, comece com "Projeto autoral.". Se for de equipe, diga o seu papel.
-4. Quando todas as pastas tiverem projetos reais, mude `VAGAS` para `0`. Isso tira os blocos "Nome do projeto".
+4. A grade mostra só os projetos reais (`VAGAS` está em `0`). Pasta sem projeto mostra "Projetos em breve."; para escondê-la, use `mostrarPastasVazias=false`.
 
 ## Ver no computador
 
